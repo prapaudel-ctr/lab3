@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Space Web Page</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+    }
+
+    /* Navigation Bar */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #222;
+      padding: 12px 25px;
+    }
+    .navbar a {
+      color: white;
+      text-decoration: none;
+      margin: 0 15px;
+      font-weight: bold;
+      font-size: 15px;
+    }
+    .navbar a:hover {
+      color: #ffcc00;
+    }
+    .navbar-left, .navbar-right {
+      display: flex;
+      align-items: center;
+    }
+
+    /* GRID Layout */
+    .grid-container {
+      display: grid;
+      grid-template-columns: 0.8fr 2.4fr 1fr; /* slimmer rocket, wide planets, rover */
+      grid-template-rows: 250px auto; /* planets/rover smaller, text takes rest */
+      gap: 5px;
+    }
+
+    .rocket {
+      grid-row: 1 / span 2; /* rocket spans both rows */
+      grid-column: 1;
+    }
+    .planets {
+      grid-row: 1;
+      grid-column: 2;
+    }
+    .rover {
+      grid-row: 1;
+      grid-column: 3;
+    }
+    .text {
+      grid-row: 2;
+      grid-column: 2 / span 2; /* text below planets + rover */
+      background-color: #cfcfcf;
+      padding: 20px;
+      text-align: justify;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    .grid-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      background-color: #222;
+      color: white;
+      padding: 12px;
+      font-size: 14px;
+    }
+
+    /* Responsive (Mobile) */
+    @media (max-width: 768px) {
+      .grid-container {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+      }
+      .rocket, .planets, .rover, .text {
+        grid-column: 1;
+        grid-row: auto;
+        height: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <div class="navbar">
+    <div class="navbar-left">
+      <a href="#">Home</a>
+      <a href="#">About</a>
+      <a href="#">Services</a>
+    </div>
+    <div class="navbar-right">
+      <a href="#">Login</a>
+      <a href="#">Sign Up</a>
+    </div>
+  </div>
+
+  <!-- Grid Layout -->
+  <div class="grid-container">
+    <div class="rocket"><img src="rocket.jpg" alt="Rocket Launch"></div>
+    <div class="planets"><img src="planets.jpg" alt="Planets"></div>
+    <div class="rover"><img src="rover.jpg" alt="Mars Rover"></div>
+
+    <div class="text">
+      <p>
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla vel purus eu libero aliquet sagittis. 
+        Duis feugiat, sapien sit amet fermentum commodo, urna sapien ultrices est, et aliquet lectus sapien vel est. 
+        Praesent vitae felis eget nunc commodo ullamcorper nec a magna. Integer pharetra mi a orci elementum, 
+        a viverra sapien hendrerit. Nam ullamcorper arcu et quam varius, id luctus erat volutpat. 
+        Morbi sed viverra ex. Curabitur dictum justo non bibendum sagittis. Vestibulum ante ipsum primis in faucibus 
+        orci luctus et ultrices posuere cubilia curae; Sed non accumsan nisi. Donec dapibus lacus ut diam posuere, 
+        nec malesuada nunc tincidunt.
+      </p>
+      <p>
+        Vivamus condimentum purus et justo dapibus, nec laoreet risus tincidunt. Sed tincidunt, nibh vitae viverra 
+        tincidunt, augue risus ultrices ipsum, non commodo ligula mauris eget magna. Suspendisse potenti. Duis tempor 
+        eros at magna interdum, eget ultricies sapien consequat. Proin vitae nunc nec justo ultrices malesuada. 
+        Integer commodo felis vitae nisl placerat tincidunt. Quisque laoreet mauris id erat facilisis tincidunt. 
+        Suspendisse bibendum dolor quis magna tincidunt, et sagittis nisl laoreet.
+      </p>
+      <p>
+        Phasellus tristique, libero a iaculis ultrices, sem neque mattis nibh, eu blandit nisi eros a arcu. Cras ac 
+        mauris eros. Integer id dui lacus. Vivamus porttitor nisl sed turpis gravida, nec condimentum risus dignissim. 
+        Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Aenean ultricies 
+        bibendum urna, et convallis libero porta non. Maecenas nec sapien vitae eros eleifend suscipit at sit amet urna.
+      </p>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    © 2024 Your Name. All rights reserved.
+  </footer>
+
+</body>
+</html>
